@@ -8,7 +8,13 @@ same output on every run. No network, no file reads outside this repo.
 """
 import os
 import struct
+import sys
 import zlib
+
+# Grader runs `python3 -P -s /bot/main.py` from cwd /: with -P the script's
+# own directory is not on sys.path, so make the sibling font_data importable
+# (without this the import below fails with ModuleNotFoundError).
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from font_data import FONTS
 
